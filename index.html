@@ -5,9 +5,7 @@
 <meta name="claude:search" content="A meal-idea finder for mothers of babies and toddlers. Pick the baby's age, choose breakfast, lunch, dinner or snack, and tick the ingredients at home to see matching Indian recipes with step-by-step preparation. Search by ingredient such as carrot, filter out allergens, and read age-wise safety rules and feeding guides. Based on WHO, IAP and ICMR-NIN guidance.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-:root{--bg:#f4f7f5;--card:#fff;--fg:#16302a;--mute:#566e68;--line:#d6e1dd;--accent:#0e6b5c;--accent-fg:#fff;--soft:#e4efeb;--warm:#fff1cf;--warm-fg:#6b4800;--ok:#0e6b5c;--warn:#a63d2a;--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a17;--card:#162622;--fg:#e5f0ec;--mute:#94aba4;--line:#2a413b;--accent:#4cc3ab;--accent-fg:#06211c;--soft:#1e332d;--warm:#3a2f10;--warm-fg:#f0cf7a;--ok:#4cc3ab;--warn:#f0907a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1a17;--card:#162622;--fg:#e5f0ec;--mute:#94aba4;--line:#2a413b;--accent:#4cc3ab;--accent-fg:#06211c;--soft:#1e332d;--warm:#3a2f10;--warm-fg:#f0cf7a;--ok:#4cc3ab;--warn:#f0907a;color-scheme:dark}
+:root{--bg:#ffffff;--card:#ffffff;--fg:#16302a;--mute:#566e68;--line:#d6e1dd;--accent:#0e6b5c;--accent-fg:#fff;--soft:#e4efeb;--warm:#fff1cf;--warm-fg:#6b4800;--ok:#0e6b5c;--warn:#a63d2a;--hr:#fff0e6;--hrs:#e8590c;--ha:#fff4d6;--has:#e08a00;--hl:#e3f6e8;--hls:#2b8a3e;--hd:#e6ebff;--hds:#4263eb;--hs:#ffe3ee;--hss:#d6336c;--hp:#efe7ff;--hps:#7048e8;--ht:#dff4f8;--hts:#0c8599;--hv:#ffe5e5;--hvs:#e03131;--hb:#e0efff;--hbs:#1c7ed6;--hn:#f3e8d8;--hns:#8a5a22;--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -71,25 +69,78 @@ button{font:inherit;color:inherit}
 .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
 .foot{margin-top:28px;color:var(--mute);font-size:.86rem;border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:820px){.main{grid-template-columns:1fr}.kit{position:static;max-height:none}}
+
+/* colourful theme */
+.step{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-weight:700;font-family:var(--disp);font-size:1.02rem}
+.step i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:.85rem}
+.age .step i{background:var(--hrs)}.meals .step i{background:var(--hls)}.kit .step i{background:var(--hps)}
+.age .seg button{background:var(--hr);border-color:var(--hrs);color:var(--fg)}
+.age .seg button[aria-pressed="true"]{background:var(--hrs);color:#fff;border-color:var(--hrs);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.meals .seg button{border-width:2px;font-weight:600}
+.meals [data-meal=all]{background:var(--soft);border-color:var(--mute)}
+.meals [data-meal=breakfast]{background:var(--ha);border-color:var(--has)}
+.meals [data-meal=lunch]{background:var(--hl);border-color:var(--hls)}
+.meals [data-meal=dinner]{background:var(--hd);border-color:var(--hds)}
+.meals [data-meal=snack]{background:var(--hs);border-color:var(--hss)}
+.meals [data-meal][aria-pressed="true"]{color:#fff}
+.meals [data-meal=all][aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.meals [data-meal=breakfast][aria-pressed="true"]{background:var(--has)}
+.meals [data-meal=lunch][aria-pressed="true"]{background:var(--hls)}
+.meals [data-meal=dinner][aria-pressed="true"]{background:var(--hds)}
+.meals [data-meal=snack][aria-pressed="true"]{background:var(--hss)}
+.rules{background:#fff;color:var(--fg);border:1px solid var(--hbs)}
+.kit{background:#fff;border:2px solid var(--hps)}
+.kit>summary{color:var(--hps)}
+.kit input[type=search],#q{border:2px solid var(--hps)}
+#q{border-color:var(--hts)}
+.chips .chip{border-width:2px}
+.chip[data-g]{background:var(--gbg);border-color:var(--gc)}
+.chip[data-g][aria-pressed="true"]{background:var(--gc);color:#fff}
+.chip[data-g][aria-pressed="true"]::before{content:"\2713  "}
+.g0{--gc:var(--hls);--gbg:var(--hl)}.g1{--gc:var(--hss);--gbg:var(--hs)}.g2{--gc:var(--has);--gbg:var(--ha)}.g3{--gc:var(--hrs);--gbg:var(--hr)}.g4{--gc:var(--hbs);--gbg:var(--hb)}.g5{--gc:var(--hvs);--gbg:var(--hv)}.g6{--gc:var(--hns);--gbg:var(--hn)}
+.lbl.g0,.lbl.g1,.lbl.g2,.lbl.g3,.lbl.g4,.lbl.g5,.lbl.g6{color:var(--gc);font-weight:700}
+#diet .chip{background:var(--ht);border-color:var(--hts)}#diet .chip[aria-pressed="true"]{background:var(--hts);color:#fff}
+#avoid .chip{background:var(--hv);border-color:var(--hvs)}#avoid .chip[aria-pressed="true"]{background:var(--hvs);color:#fff}
+#selbar .chip{background:var(--hps);border-color:var(--hps);color:#fff;padding:4px 10px}
+#mode button{border-width:2px;border-color:var(--hps);background:var(--card)}#mode button[aria-pressed="true"]{background:var(--hps);color:#fff}
+.planwrap{background:#fff;border:2px solid var(--hps);border-radius:14px;padding:12px 14px;margin:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.planwrap p{margin:0;flex:1 1 220px;color:var(--fg);font-size:.95rem}.planwrap p b{display:block;font-family:var(--disp);font-size:1.08rem}
+.go{background:var(--hps);color:#fff;font-size:1rem;padding:11px 20px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.plan button{border-width:2px;background:var(--card)}
+.plan button:nth-child(1){border-color:var(--has)}.plan button:nth-child(2){border-color:var(--hls)}.plan button:nth-child(3){border-color:var(--hss)}.plan button:nth-child(4){border-color:var(--hds)}
+.plan b{color:var(--fg)}
+.rc{border-width:2px;border-left-width:8px;border-left-color:var(--hls)}
+.rc[data-m=breakfast]{border-left-color:var(--has)}.rc[data-m=dinner]{border-left-color:var(--hds)}.rc[data-m=snack]{border-left-color:var(--hss)}
+.rc summary::after{content:"Tap to see steps \25BE";display:block;margin-top:8px;font-size:.8rem;font-weight:600;color:var(--hps)}
+.rc[open] summary::after{content:"Hide steps \25B4"}
+.tag{background:var(--soft)}.tag.iron{background:var(--hrs);color:#fff}.tag.al{background:var(--hv);color:var(--fg);border:1px solid var(--hvs)}
+.tag.m-breakfast{background:var(--ha)}.tag.m-lunch{background:var(--hl)}.tag.m-dinner{background:var(--hd)}.tag.m-snack{background:var(--hs)}
+.tag{color:var(--fg)}
+.uses .h{color:var(--hls)}.uses .m{color:var(--hvs)}
+.gh{color:var(--fg);font-weight:700;padding:6px 12px;border-radius:8px;background:var(--hl);border-left:6px solid var(--hls)}
+.gh.g1{background:var(--ha);border-left-color:var(--has)}.gh.g2{background:var(--hv);border-left-color:var(--hvs)}
+#views button{border-width:2px;border-color:var(--hps);background:var(--card)}#views button[aria-pressed="true"]{background:var(--hps);color:#fff}
+.top h1{color:var(--hrs)}
+.empty{background:var(--ha);border-color:var(--has)}
 </style>
 <div class="wrap">
 <div class="top"><h1>Little plates</h1><div class="seg" id="views"><button data-view="recipes" aria-pressed="true">Meal ideas</button><button data-view="guides" aria-pressed="false">Guides and safety</button></div></div>
 <div id="rv">
-<div class="age"><p class="lbl">Baby's age</p><div class="seg" id="ages"></div></div>
-<div class="meals"><p class="lbl">Meal</p><div class="seg" id="meals"></div></div>
+<div class="age"><p class="step"><i>1</i>How old is your baby?</p><div class="seg" id="ages"></div></div>
+<div class="meals"><p class="step"><i>2</i>Which meal are you planning?</p><div class="seg" id="meals"></div></div>
 <details class="rules" id="rules"></details>
 <div class="main">
-<details class="kit" id="kit" open><summary>What is in your kitchen?</summary>
+<details class="kit" id="kit" open><summary><span class="step" style="display:inline-flex"><i>3</i>What is in your kitchen?</span></summary>
 <p class="hint">Tap what you have. Ghee, oil, water and mild spices are assumed.</p>
 <input type="search" id="ifind" placeholder="Find an ingredient, e.g. carrot" aria-label="Find an ingredient">
 <div class="sel" id="selbar"></div>
-<div class="mode"><p class="lbl">Show</p><div class="seg" id="mode"></div></div>
+<div class="mode"><p class="step" style="font-size:.95rem">Which recipes should I list?</p><div class="seg" id="mode"></div><p class="hint" id="modehint"></p></div>
 <div id="igroups"></div>
 <div class="opts"><div><p class="lbl">Diet</p><div class="chips" id="diet"></div></div><div><p class="lbl">Leave out allergens</p><div class="chips" id="avoid"></div></div></div>
 </details>
 <section class="res"><input type="search" id="q" placeholder="Search recipes, e.g. ragi, idli, carrot" aria-label="Search recipes">
-<div class="rh"><h2 id="rt"></h2><button class="go" id="plan">Plan today's meals</button></div>
-<div id="planbox"></div><div id="results"></div></section>
+<div class="rh"><h2 id="rt"></h2></div>
+<div class="planwrap"><p><b>Not sure what to cook today?</b>Get one idea each for breakfast, lunch, snack and dinner. Tap again for a new set.</p><button class="go" id="plan">Suggest a full day menu</button></div><div id="planbox"></div><div id="results"></div></section>
 </div></div>
 <div id="gv" hidden></div>
 <p class="foot">General food information summarised from nine feeding books that cite WHO, IAP and ICMR-NIN guidance. Not medical advice. Check with your paediatrician before starting new foods. Go to hospital for breathing difficulty, face or lip swelling, or repeated vomiting. Emergency: 108.</p>
@@ -156,6 +207,7 @@ R('Idiyappam with coconut milk','8 mo',0,0,'10 min','Idiyappam 1, thick coconut 
 R('Rava vegetable upma','8 mo',0,'wheat','15 min','Rava 2 tbsp, carrot and peas 2 tbsp, ghee ½ tsp, water ¾ cup','Roast rava in ghee, add vegetables and water, cook soft and loose.','No mustard, chilli or salt.'),
 R('Date ragi koozh','8 mo',1,0,'10 min + soak','Seedless date 1, ragi koozh 3 tbsp','Soak date 30 min, grind fine, mix into koozh.','Ground paste only.')
 ]};
+
 var b2={id:'b2',group:'Full books',title:'Ready for Family Food',sub:'Book 2 · 9 to 12 months · 40 recipes',
 intro:'From mash to finely chopped food, finger foods and finally family idli, rice, dal and greens. Best read after Book 1. Follows WHO, ICMR-NIN 2024 and IAP.',
 sections:[
@@ -210,6 +262,7 @@ R('Rajma mash rice','12 mo',1,0,'40 min + soak','Rajma ¼ cup, tomato, cumin, ri
 R('Vegetable idiyappam','12 mo',0,0,'15 min','Idiyappam 2, chopped carrot and peas, coconut, ghee','Break into small pieces, saute vegetables, mix in.','No long strands.'),
 R('Paneer chapati roll','12 mo',0,'wheat, milk','15 min','Soft chapati 1, paneer bhurji 2 tbsp','Roll tightly, cut into 2 cm pinwheels.','')
 ]};
+
 var b3={id:'b3',group:'Full books',title:'Home Food for Growing Kids',sub:'Book 3 · 1 to 5 years · 35 recipes including school lunchbox',
 intro:'Appetite often dips after 1 year because growth slows. Right food, right amount and good habits are enough. Daily amounts follow ICMR-NIN 2024; safety follows WHO, IAP and Alberta Health Services.',
 sections:[
@@ -261,6 +314,7 @@ R('Idiyappam + vegetable kurma','3–5 y',0,0,'30 min','3 idiyappam, vegetable k
 R('Samai ven pongal','3–5 y',1,0,'25 min','Samai ½ cup, moong dal ¼ cup, ginger, cumin, little pepper, ghee','Pressure-cook 4 whistles, temper, mix.','Remove whole pepper and cashews.'),
 R('Fruit salad + cinnamon','3–5 y',0,0,'5 min','Banana, papaya, mango 1 cup, grated apple 2 tsp, pomegranate arils 1 tsp, pinch cinnamon','Cut small soft pieces, mix well with cinnamon.','Crush arils until 3 years. Guava: ripe, seedless.')
 ]};
+
 var b4={id:'b4',group:'Bonus books',title:'Weight-Gain Foods',sub:'Bonus book · energy-dense home foods · 20 recipes',
 intro:'A thin child is not always unhealthy. Every child has their own growth curve. This book is for parents whose doctor says the child is doing well but could have a little more nourishment: more energy in a smaller portion, without tonics, powders or junk.',
 sections:[
@@ -316,6 +370,7 @@ R('Yellow pumpkin soup','6 mo +',0,0,'15 min','Pumpkin 1 cup, small onions 2, cu
 R('Tomato carrot soup','7 mo +',0,0,'20 min','Tomatoes 2, carrot 1, small onions, garlic, cumin, cooked moong dal 1 tbsp, ghee','Cook 3 whistles, blend, strain once, mash in dal.','Redness around mouth is usually acid irritation.'),
 R('Spinach dal soup','7 mo +',1,0,'15 min','Moong dal 2 tbsp, spinach or arai keerai ½ cup, garlic, cumin, turmeric, ghee, lemon drops','Cook dal 3 whistles, simmer greens 3–4 min, blend, add ghee and lemon.','Lemon helps iron absorption.')
 ]};
+
 var b6={id:'b6',group:'Mini books',title:'When Unwell',sub:'Mini book 1 · food for sick days · 15 recipes (no medicines or doses)',
 intro:'A food guide for sick days only: what to give, what to avoid and when to see a doctor. For babies over 6 months who have started solids. Medicines and doses come from your paediatrician.',
 sections:[
@@ -368,6 +423,7 @@ R('10 Kids’ rasam powder','1 y +',0,0,'20 min','Toor dal 2 tbsp, coriander see
 R('11 Curry leaf rice powder','1 y +',0,0,'30 min','Curry leaves 2 cups, roasted gram ¼ cup, urad dal 2 tbsp, cumin 1 tsp, peppercorns 4–5','Shade-dry leaves, roast until crisp, roast the rest, grind fine.','Hot rice + ghee + 1 tsp powder; moisten with ghee or buttermilk.'),
 R('12 Drumstick leaf powder','1 y +',1,0,'3–4 days drying','Drumstick leaves 4 bunches','Strip, wash, shade-dry until crisp, grind, sieve.','½–1 tsp per meal in cooked chapati dough, dosa, dal or sambar. Serve with vitamin C food; avoid tea or coffee with meals.')
 ]};
+
 var b8={id:'b8',group:'Mini books',title:'Travel and Special Days',sub:'Mini book 3 · journeys, weddings, temples, parties · 12 recipes',
 intro:'Rules to keep food safe on the road, an age-wise travel bag checklist, travel recipes that stay fresh for hours, and guidance for weddings, temples, fasting days, birthdays and hotels. For a breastfed baby, breast milk is the safest food while travelling.',
 sections:[
@@ -410,6 +466,34 @@ R('Date pori urundai','2 y +',0,0,'20 min','Pori 1 cup (lightly roasted), 10 sof
 R('Sweet potato–coconut milk kheer','1 y +',0,0,'10 min','Steamed mashed sweet potato 1 cup, coconut milk 1 cup, 3–4 ground dates, cardamom, nutmeg pinch','Mix and warm 5 min on low; do not boil hard.','Serve lukewarm or chilled. Any festival.')
 ]};
 B.push(b1,b2,b3,b4,b5,b6,b7,b8,b9);
+
+B.push({id:'b10',group:'Added ideas',title:'More ideas for 3–5 years',sub:'Extra lunchbox and family-table recipes',intro:'These recipes were added to give more choice for 3–5 year olds. They are not from the nine books. Keep salt low, cut food into small pieces and check with your paediatrician for allergy foods.',sections:[{h:'About these recipes',items:['Written as simple home recipes using ingredients common in Indian kitchens.','Use little salt and no added sugar where possible.','Whole nuts are a choking risk until 5 years. Powder or grind them.']}],recipes:[
+R('Vegetable paratha','3–5 y',0,'wheat','25 min','Wheat flour 1 cup, grated carrot, finely chopped spinach, ghee, ajwain, a pinch of salt','Knead vegetables into dough, roll and cook with ghee.','Serve with curd.'),
+R('Egg bhurji chapati roll','3–5 y',1,'egg, wheat','15 min','Egg 2, onion, tomato, chapati 2, ghee, turmeric','Scramble egg with onion and tomato, wrap in chapati and cut into pieces.','Cook egg fully.'),
+R('Paneer roll','3–5 y',1,'milk, wheat','20 min','Paneer 50 g, capsicum, onion, chapati 2, ghee','Saute vegetables and crumbled paneer, fill into chapati and roll.',0),
+R('Vegetable pulao','3–5 y',0,0,'25 min','Rice 1 cup, carrot, green peas, beans, ghee, cumin, mild garam masala','Saute vegetables and spices, add rice and water, cook until soft.','Good for the lunchbox.'),
+R('Curd rice with carrot','3–5 y',0,'milk','10 min','Cooked rice 1 cup, curd 1/2 cup, grated carrot, cucumber, mustard seeds','Mash rice, mix with curd and vegetables, temper with mustard and curry leaves.','Use fresh curd.'),
+R('Vegetable besan chilla','3–5 y',1,0,'20 min','Besan 1 cup, grated carrot, onion, tomato, turmeric, ghee','Make a thin batter, stir in vegetables and cook like dosa.',0),
+R('Ragi dosa','3–5 y',1,0,'20 min','Ragi flour 1/2 cup, rice flour 1/4 cup, curd, onion, curry leaves','Mix a thin batter, rest 10 minutes and cook thin dosas.','Rich in calcium.'),
+R('Chickpea sundal','3–5 y',1,0,'20 min','Cooked chickpeas 1 cup, grated coconut, mustard seeds, curry leaves','Temper mustard and curry leaves, toss chickpeas and coconut.','Mash for younger children.'),
+R('Fish curry rice','3–5 y',1,'fish','30 min','Boneless fish 100 g, tomato, onion, coconut, tamarind, rice 1 cup','Simmer fish in a mild coconut and tomato gravy and serve with rice.','Check carefully for bones.'),
+R('Chicken curry with chapati','3–5 y',1,'wheat','35 min','Boneless chicken 100 g, onion, tomato, ginger garlic, chapati 2','Cook chicken in a mild gravy until soft and shred into small pieces.','Cook chicken fully.'),
+R('Egg fried rice','3–5 y',1,'egg','20 min','Cooked rice 1 cup, egg 1, carrot, beans, peas, oil','Scramble egg, add chopped vegetables, toss with rice.','Mild spices only.'),
+R('Moong dal vegetable khichdi','3–5 y',1,0,'25 min','Rice 1/2 cup, moong dal 1/2 cup, carrot, pumpkin, ghee, cumin','Pressure cook everything with water until soft, finish with ghee.','Complete one-pot meal.'),
+R('Beetroot paratha','3–5 y',1,'wheat','25 min','Wheat flour 1 cup, grated beetroot, ghee, cumin','Knead beetroot into dough and cook with ghee.',0),
+R('Mini vegetable uttapam','3–5 y',0,0,'20 min','Idli batter 1 cup, carrot, onion, tomato, coriander, oil','Spoon small rounds on the pan, top with vegetables and cook both sides.',0),
+R('Oats banana pancake','3–5 y',0,'egg','15 min','Rolled oats 1/2 cup, ripe banana 1, egg 1, ghee','Blend oats, banana and egg, cook small pancakes.','No sugar needed.'),
+R('Dates and almond laddu','3–5 y',1,'nuts','20 min','Seedless dates 10, almond 1/4 cup, ghee 1 tsp','Powder almonds, blend with dates and ghee, roll into small balls.','Use powdered nuts only.'),
+R('Fruit and curd bowl','3–5 y',0,'milk','5 min','Curd 1/2 cup, banana, papaya, apple','Chop soft fruit and mix with curd.','Cut apple small.'),
+R('Cucumber carrot raita','3–5 y',0,'milk','5 min','Curd 1/2 cup, cucumber, carrot, roasted cumin','Grate vegetables, mix into curd, add cumin.',0),
+R('Spinach dal rice','3–5 y',1,0,'25 min','Toor dal 1/2 cup, palak, rice 1 cup, ghee, garlic','Cook dal with spinach, finish with garlic ghee and serve over rice.','Iron-rich.'),
+R('Lemon rice with peas','3–5 y',0,0,'15 min','Cooked rice 1 cup, green peas, lemon juice, mustard seeds, curry leaves, peanut powder','Temper mustard, add peas, toss rice and lemon.','Leave out peanut if allergic.'),
+R('Vegetable idli','3–5 y',0,0,'20 min','Idli batter 1 cup, grated carrot, peas, coriander','Mix vegetables into batter and steam as idli.','Good for the lunchbox.'),
+R('Sweet potato cutlet','3–5 y',0,0,'25 min','Sweet potato 2, boiled peas, rice flour, cumin','Mash and shape into patties and shallow cook with little oil.',0),
+R('Tomato egg curry with rice','3–5 y',1,'egg','25 min','Boiled egg 2, tomato, onion, rice 1 cup, mild masala','Cook a mild tomato gravy and add halved eggs.',0),
+R('Ragi banana pancake','3–5 y',1,0,'15 min','Ragi flour 1/2 cup, ripe banana 1, milk 1/2 cup, ghee','Mix a smooth batter, cook small pancakes.','Naturally sweet.')
+]});
+
 var ST={};
 ST.b1=[
 ['Banana mash','Wash your hands and peel half a very ripe poovan banana.','Mash with a spoon until completely lump free.','Stir in 1–2 tsp breast milk or cooled boiled water until smooth.','Serve at once, before it darkens. Start with 1–2 tsp.'],
@@ -458,6 +542,7 @@ ST.b1=[
 ['Rava vegetable upma','Roast 2 tbsp rava in ghee.','Add finely chopped carrot and peas and ¾ cup water.','Cook until soft and slightly loose.','No mustard, chilli or salt.'],
 ['Date ragi koozh','Soak a seedless date in hot water for 30 minutes.','Grind it to a fine paste.','Make ragi koozh as usual.','Mix the date paste into 3 tbsp koozh.']
 ];
+
 ST.b2=[
 ['Vegetable mini idli','Grate carrot and beetroot finely.','Mix 2 tbsp into ½ cup unsalted idli batter.','Pour into a mini idli plate and steam for 10–12 minutes.','Cool and cut into 4 pieces; add a few drops of ghee.','Serve with a dal or keerai dip.'],
 ['Soft ragi dosa','Mix ¼ cup ragi flour, ¼ cup unsalted dosa batter and a pinch of cumin.','Pour a thick dosa on a tawa.','Cover and cook on low heat until the top is soft.','Cut into finger-length strips.'],
@@ -500,6 +585,7 @@ ST.b2=[
 ['Vegetable idiyappam','Break idiyappam into small pieces.','Saute chopped carrot and peas in ghee.','Add the idiyappam and coconut and mix.','Never give long strands.'],
 ['Paneer chapati roll','Make a soft chapati.','Spread 2 tbsp paneer bhurji on it.','Roll tightly.','Cut into 2 cm pinwheels.']
 ];
+
 ST.b3=[
 ['Ragi semiya upma','Soak ½ cup ragi vermicelli in hot water for 2 minutes and drain.','Saute mustard seeds, curry leaves and chopped carrot, beans and onion in ghee.','Add the vermicelli with very little salt and steam for 3 minutes.','Pick out mustard seeds and curry leaves from the child’s portion.'],
 ['Keerai dosa','Grind moringa or palak to a paste.','Mix ¼ cup paste into 1 cup dosa batter.','Make soft dosas.','Cut into pieces before serving.'],
@@ -537,6 +623,7 @@ ST.b3=[
 ['Samai ven pongal','Pressure-cook samai and dal for 4 whistles.','Temper cumin and ginger in ghee.','Add a little pepper powder.','Mix in; remove whole pepper.'],
 ['Fruit salad + cinnamon','Cut ripe banana, papaya and mango into small pieces.','Add grated apple and crushed pomegranate.','Mix in a pinch of cinnamon.','Serve fresh.']
 ];
+
 ST.b4=[
 ['Ghee ragi porridge','Mix 1 tbsp sprouted ragi flour into ½ cup water without lumps.','Cook on medium heat for 6–8 minutes, stirring.','Take off the heat and stir in ½ tsp ghee.','After 9 months add ½ tsp date paste. Serve lukewarm.'],
 ['Dal ghee rice (mashed)','Wash 2 tbsp rice and 1 tbsp moong dal; soak 20 minutes.','Add 1 cup water, turmeric and cumin.','Pressure-cook for 4–5 whistles.','Mash well and stir in 1 tsp ghee.'],
@@ -572,6 +659,7 @@ ST.b5=[
 ['Tomato carrot soup','Cook tomatoes, carrot, onion and garlic for 3 whistles.','Blend and strain once to remove tomato skins.','Mash in cooked dal to thicken.','Add ghee.'],
 ['Spinach dal soup','Cook moong dal for 3 whistles.','Wash and chop the greens; simmer with the dal 3–4 minutes.','Blend.','Add ghee and a few drops of lemon.']
 ];
+
 ST.b6=[
 ['Thin rice kanji','Wash 2 tbsp rice.','Cook with 1½ cups water and ¼ tsp cumin for about 20 minutes until very soft.','Mash and thin it down.','Serve lukewarm; salt only after 1 year.'],
 ['Banana apple mash','Steam ¼ apple until soft.','Take ½ ripe banana.','Mash both together well.','Serve lukewarm or at room temperature.'],
@@ -603,6 +691,7 @@ ST.b7=[
 ['11 Curry leaf rice powder','Wash the leaves and pat dry; dry in shade.','Roast on low flame until crisp.','Roast roasted gram, urad dal, cumin and peppercorns.','Cool and grind fine.','Mix 1 tsp into hot rice with ghee.'],
 ['12 Drumstick leaf powder','Strip the leaves and wash well.','Dry in shade for 3–4 days until crisp.','Grind fine.','Sieve.','Add ½–1 tsp to cooked food only.']
 ];
+
 ST.b8=[
 ['Flask kanji','Mix 2 tbsp roasted kanji powder with 2 tbsp lukewarm water without lumps.','Add hot water from the flask.','Cover and leave 3 minutes.','Add a little ghee if you like.','Check the temperature before feeding.'],
 ['Steamed apple or pear slices','Peel the fruit and cut into finger-length pieces.','Steam in idli plates 6–8 minutes until they squash when pressed.','Cool completely.','Pack in a clean tiffin box; eat within 2 hours.'],
@@ -629,6 +718,34 @@ ST.b9=[
 ['Date pori urundai','Grind dates with ghee to a sticky paste.','Mix in pori, sesame and cardamom.','Grease your hands with ghee.','Roll into small balls.'],
 ['Sweet potato–coconut milk kheer','Steam and mash the sweet potato.','Mix with coconut milk, ground dates, cardamom and nutmeg.','Warm on low flame for 5 minutes; do not boil hard.','Serve lukewarm or chilled.']
 ];
+
+ST.b10=[
+['Vegetable paratha','Mix 1 cup wheat flour, grated carrot, chopped spinach, ajwain and a pinch of salt.','Add water little by little and knead a soft dough. Rest 10 minutes.','Divide into balls and roll each into a round.','Cook on a hot tawa with a little ghee until brown spots appear on both sides.','Cool slightly, cut into wedges and serve with curd.'],
+['Egg bhurji chapati roll','Heat ghee, saute chopped onion and tomato until soft.','Add turmeric, break in the eggs and stir until fully cooked and dry.','Warm the chapati and spread the bhurji along the middle.','Roll tightly, cool a little and cut into small pieces.'],
+['Paneer roll','Saute onion and capsicum in ghee for 3 minutes.','Add crumbled paneer and a pinch of turmeric, cook 2 minutes.','Place the filling on a warm chapati and roll.','Cut into small pieces for little hands.'],
+['Vegetable pulao','Wash rice and soak 15 minutes.','Heat ghee, crackle cumin, add chopped carrot, beans and peas.','Add rice, mild garam masala and 2 cups water.','Cover and cook on low until the rice is soft and the water is absorbed.','Fluff and serve with curd.'],
+['Curd rice with carrot','Mash 1 cup cooked rice while warm.','Mix in curd and a little water until creamy, add salt sparingly.','Stir in grated carrot and chopped cucumber.','Temper mustard seeds and curry leaves in a little oil and pour over.'],
+['Vegetable besan chilla','Mix 1 cup besan with water to a pourable batter, add turmeric.','Stir in grated carrot, chopped onion and tomato.','Pour a ladle on a hot greased tawa and spread thin.','Cook until golden on both sides and cut into wedges.'],
+['Ragi dosa','Mix ragi flour, rice flour, curd and water into a thin batter. Rest 10 minutes.','Add finely chopped onion and curry leaves.','Pour on a hot tawa and spread into a thin round.','Drizzle a little oil, cook until crisp at the edges, fold and serve.'],
+['Chickpea sundal','Soak chickpeas overnight, boil until very soft.','Heat a little oil, crackle mustard seeds and curry leaves.','Add chickpeas, toss for 2 minutes.','Mix in grated coconut and mash lightly for smaller children.'],
+['Fish curry rice','Grind coconut with a few tomatoes into a smooth paste.','Saute onion, add the paste, tamarind water and a pinch of turmeric and simmer 8 minutes.','Add boneless fish pieces and cook 6 to 8 minutes until flaky.','Check for bones and serve with rice.'],
+['Chicken curry with chapati','Saute onion, ginger and garlic until soft, add tomato and cook to a paste.','Add small boneless chicken pieces, turmeric and a little water.','Cover and cook until the chicken is fully tender.','Shred into small pieces and serve with chapati.'],
+['Egg fried rice','Scramble the egg in a little oil and set aside.','Saute finely chopped carrot, beans and peas until just soft.','Add cooked rice and mix well with a pinch of pepper.','Fold in the egg and serve warm.'],
+['Moong dal vegetable khichdi','Wash rice and moong dal together.','Add chopped carrot, pumpkin, cumin and 4 cups water.','Pressure cook for 3 whistles until very soft.','Mash lightly and stir in ghee.'],
+['Beetroot paratha','Mix wheat flour with grated beetroot, cumin and a pinch of salt.','Knead into a soft dough without extra water if the beetroot is juicy.','Roll out rounds and cook on a tawa with ghee.','Cut into pieces and serve with curd.'],
+['Mini vegetable uttapam','Mix grated carrot, chopped onion, tomato and coriander.','Pour small rounds of idli batter on a hot greased tawa.','Press the vegetables on top.','Cover and cook 2 minutes, flip and cook until golden.'],
+['Oats banana pancake','Blend rolled oats, ripe banana and egg into a thick batter.','Heat a little ghee on a tawa.','Pour small pancakes and cook on low until bubbles appear.','Flip, cook until golden and cool before serving.'],
+['Dates and almond laddu','Dry roast almonds lightly and grind to a fine powder.','Blend seedless dates with ghee into a sticky paste.','Mix in the almond powder.','Roll into small balls and store in a box for 3 days.'],
+['Fruit and curd bowl','Chop banana, papaya and apple into small soft pieces.','Whisk curd until smooth.','Mix the fruit into the curd and serve fresh.'],
+['Cucumber carrot raita','Grate cucumber and carrot and squeeze out extra water.','Whisk curd until smooth.','Mix in the vegetables and roasted cumin powder.','Add a pinch of salt and serve chilled.'],
+['Spinach dal rice','Pressure cook toor dal with turmeric until soft.','Add chopped spinach and cook 5 more minutes.','Mash lightly and season with garlic fried in ghee.','Serve over hot rice.'],
+['Lemon rice with peas','Boil peas for 5 minutes and drain.','Temper mustard seeds and curry leaves in a little oil.','Add peas, turmeric and cooked rice, toss gently.','Turn off the heat, add lemon juice and a little peanut powder if allowed.'],
+['Vegetable idli','Mix grated carrot, boiled peas and coriander into idli batter.','Grease the idli plates and pour the batter.','Steam 10 to 12 minutes.','Rest 2 minutes, remove and serve with chutney.'],
+['Sweet potato cutlet','Boil and mash sweet potatoes with boiled peas and cumin.','Add rice flour to bind and shape small flat patties.','Shallow cook with a little oil until golden on both sides.','Cool slightly and serve.'],
+['Tomato egg curry with rice','Hard boil the eggs, peel and halve them.','Saute onion, add chopped tomato and mild masala and cook to a gravy.','Add a little water, simmer 5 minutes, add the eggs.','Serve with hot rice.'],
+['Ragi banana pancake','Mash a ripe banana and whisk with milk.','Mix in ragi flour to a smooth batter.','Heat ghee on a tawa and pour small rounds.','Cook both sides until firm and serve warm.']
+];
+
 
 var BANDS=[{l:'6–8 months',s:'First tastes, mashes'},{l:'9–12 months',s:'Lumps, finger foods'},{l:'1–2 years',s:'Family food'},{l:'3–5 years',s:'Lunchbox, snacks'}];
 var MEALS=[['all','All meals'],['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner'],['snack','Snacks']];
@@ -701,18 +818,19 @@ function byMeal(list,m){return m==='all'?list:list.filter(function(x){return x.r
 function card(x,open){var r=x.r,t='';
 if(r.iron)t+='<span class="tag iron">Iron-rich</span>';if(r.alt)t+='<span class="tag al">Allergy: '+esc(r.alt)+'</span>';
 if(r.age)t+='<span class="tag">'+esc(r.age)+'</span>';if(r.time)t+='<span class="tag">'+esc(r.time)+'</span>';
-r.meals.forEach(function(m){t+='<span class="tag">'+MEAL_L[m]+'</span>'});
+r.meals.forEach(function(m){t+='<span class="tag m-'+m+'">'+MEAL_L[m]+'</span>'});
 var u='';if(S.have.length){u='<div class="uses">';if(x.hit.length)u+='<span class="h">You have: '+x.hit.map(ingLabel).join(', ')+'</span>';if(x.miss.length)u+=(x.hit.length?' · ':'')+'<span class="m">Need: '+x.miss.map(ingLabel).join(', ')+'</span>';u+='</div>'}
-return '<details class="rc"'+(open?' open':'')+'><summary><h3>'+esc(r.name)+'</h3><div class="tags">'+t+'</div>'+u+'</summary><div class="body"><p><b>You need:</b> '+esc(r.ing)+'</p>'+(r.steps?'<p><b>Steps</b></p><ol>'+r.steps.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol>':'<p><b>Method:</b> '+esc(r.met)+'</p>')+(r.note?'<p class="n">'+esc(r.note)+'</p>':'')+'<p class="src">From: '+esc(r.book)+'</p></div></details>'}
+return '<details class="rc" data-m="'+(S.meal!=='all'?S.meal:r.meals[0])+'"'+(open?' open':'')+'><summary><h3>'+esc(r.name)+'</h3><div class="tags">'+t+'</div>'+u+'</summary><div class="body"><p><b>You need:</b> '+esc(r.ing)+'</p>'+(r.steps?'<p><b>Steps</b></p><ol>'+r.steps.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol>':'<p><b>Method:</b> '+esc(r.met)+'</p>')+(r.note?'<p class="n">'+esc(r.note)+'</p>':'')+'<p class="src">From: '+esc(r.book)+'</p></div></details>'}
 function renderTop(){
 $('ages').innerHTML=BANDS.map(function(b,i){return'<button data-age="'+i+'" aria-pressed="'+(S.age===i)+'">'+b.l+'<small>'+b.s+'</small></button>'}).join('');
 var s2=cur();
 $('meals').innerHTML=MEALS.map(function(m){return'<button data-meal="'+m[0]+'" aria-pressed="'+(S.meal===m[0])+'">'+m[1]+' ('+byMeal(s2,m[0]).length+')</button>'}).join('');
 $('rules').innerHTML='<summary>Key rules for '+BANDS[S.age].l+'</summary><ul>'+RULES[S.age].map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>';
-$('mode').innerHTML=[['any','Any of these'],['one','Missing 1'],['all','Have all']].map(function(m){return'<button data-mode="'+m[0]+'" aria-pressed="'+(S.mode===m[0])+'">'+m[1]+'</button>'}).join('');
+$('mode').innerHTML=[['any','Use at least 1 of mine'],['one','Need 1 extra at most'],['all','Only what I have']].map(function(m){return'<button data-mode="'+m[0]+'" aria-pressed="'+(S.mode===m[0])+'">'+m[1]+'</button>'}).join('');
+$('modehint').textContent={any:'Lists every recipe that uses any ingredient you selected.',one:'Lists recipes where you are short of just one ingredient.',all:'Lists only recipes you can make right now with what you selected.'}[S.mode];
 $('selbar').innerHTML=S.have.length?'<span>'+S.have.length+' selected:</span>'+S.have.map(function(id){return'<button class="chip" data-have="'+id+'" aria-pressed="true">'+esc(ingLabel(id))+' ×</button>'}).join('')+'<button class="linkb" data-clear="1">Clear all</button>':'<span style="color:var(--mute)">Nothing selected. All recipes shown.</span>';
 var f=S.ifind.toLowerCase().trim(),gs={};ING.forEach(function(g){if(f&&g.l.toLowerCase().indexOf(f)<0)return;(gs[g.g]=gs[g.g]||[]).push(g)});
-var h='';Object.keys(gs).forEach(function(k){h+='<div class="grp"><p class="lbl">'+esc(k)+'</p><div class="chips">'+gs[k].map(function(g){return'<button class="chip" data-have="'+g.id+'" aria-pressed="'+(S.have.indexOf(g.id)>-1)+'">'+esc(g.l)+'</button>'}).join('')+'</div></div>'});
+var GI=['Vegetables','Fruits','Grains','Dals','Dairy and coconut','Non-veg','Nuts and seeds'],h='';Object.keys(gs).forEach(function(k){var gc='g'+GI.indexOf(k);h+='<div class="grp"><p class="lbl '+gc+'">'+esc(k)+'</p><div class="chips">'+gs[k].map(function(g){return'<button class="chip '+gc+'" data-g="1" data-have="'+g.id+'" aria-pressed="'+(S.have.indexOf(g.id)>-1)+'">'+esc(g.l)+'</button>'}).join('')+'</div></div>'});
 $('igroups').innerHTML=h||'<p class="hint">No ingredient matches.</p>';
 $('diet').innerHTML='<button class="chip" data-veg="1" aria-pressed="'+S.veg+'">Vegetarian (no egg, fish, meat)</button><button class="chip" data-easier="1" aria-pressed="'+S.easier+'">Include easier recipes from younger ages</button>';
 $('avoid').innerHTML=ALG.map(function(a){return'<button class="chip" data-avoid="'+a[0]+'" aria-pressed="'+(S.avoid.indexOf(a[0])>-1)+'">No '+a[1].toLowerCase()+'</button>'}).join('')}
@@ -720,7 +838,7 @@ function renderRes(){var s2=cur(),list=byMeal(s2,S.meal),h='';
 $('rt').textContent=(S.meal==='all'?'All meal ideas':MEAL_L[S.meal]+' ideas')+' for '+BANDS[S.age].l+' · '+list.length;
 if(!list.length){h='<div class="empty">No recipes match. '+(S.have.length?'Try "Any of these" or "Missing 1", remove an ingredient, ':'Try ')+'or clear the allergen and diet filters.</div>'}
 else if(S.have.length){var g={0:[],1:[],2:[]};list.forEach(function(x){g[Math.min(x.miss.length,2)].push(x)});
-[['Ready to cook with what you have',0],['Missing 1 ingredient',1],['Missing 2 or more',2]].forEach(function(p){if(g[p[1]].length)h+='<h3 class="gh">'+p[0]+' ('+g[p[1]].length+')</h3><div class="grid">'+g[p[1]].map(function(x){return card(x)}).join('')+'</div>'});}
+[['Ready to cook with what you have',0],['Missing 1 ingredient',1],['Missing 2 or more',2]].forEach(function(p){if(g[p[1]].length)h+='<h3 class="gh g'+p[1]+'">'+p[0]+' ('+g[p[1]].length+')</h3><div class="grid">'+g[p[1]].map(function(x){return card(x)}).join('')+'</div>'});}
 else h='<div class="grid">'+list.map(function(x){return card(x)}).join('')+'</div>';
 $('results').innerHTML=h}
 function renderPlan(p){var h='<div class="plan">'+['breakfast','lunch','snack','dinner'].map(function(m){var x=p[m];return x?'<button data-pick="'+x.r.n+'"><b>'+MEAL_L[m]+'</b>'+esc(x.r.name)+'</button>':'<button disabled><b>'+MEAL_L[m]+'</b>No match</button>'}).join('')+'</div>';$('planbox').innerHTML=h}
