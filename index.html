@@ -1,60 +1,98 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Little Plates library</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="An interactive library of nine Indian baby and toddler feeding books: first foods, family food, growing kids, weight gain, mealtimes, sick days, ready-mix powders, travel and sugar-free sweets. Search recipes, filter by iron or allergy foods, read safety rules and tick checklists. Tamil-home-kitchen recipes based on WHO, IAP and ICMR-NIN guidance.">
+<meta name="claude:search" content="A meal-idea finder for mothers of babies and toddlers. Pick the baby's age, choose breakfast, lunch, dinner or snack, and tick the ingredients at home to see matching Indian recipes with step-by-step preparation. Search by ingredient such as carrot, filter out allergens, and read age-wise safety rules and feeding guides. Based on WHO, IAP and ICMR-NIN guidance.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-:root{--bg:#f3f6f4;--card:#fff;--fg:#17302b;--mute:#5d7570;--line:#d6e0dc;--accent:#0f6b5c;--accent-fg:#fff;--gold:#c98a0b;--warn:#a8402b;--chip:#e3ede9;--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c19;--card:#172a26;--fg:#e6f0ec;--mute:#93aca5;--line:#2a423d;--accent:#4cc3ab;--accent-fg:#06211c;--gold:#e5b24a;--warn:#f0907a;--chip:#1f352f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1c19;--card:#172a26;--fg:#e6f0ec;--mute:#93aca5;--line:#2a423d;--accent:#4cc3ab;--accent-fg:#06211c;--gold:#e5b24a;--warn:#f0907a;--chip:#1f352f;color-scheme:dark}
+:root{--bg:#f4f7f5;--card:#fff;--fg:#16302a;--mute:#566e68;--line:#d6e1dd;--accent:#0e6b5c;--accent-fg:#fff;--soft:#e4efeb;--warm:#fff1cf;--warm-fg:#6b4800;--ok:#0e6b5c;--warn:#a63d2a;--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a17;--card:#162622;--fg:#e5f0ec;--mute:#94aba4;--line:#2a413b;--accent:#4cc3ab;--accent-fg:#06211c;--soft:#1e332d;--warm:#3a2f10;--warm-fg:#f0cf7a;--ok:#4cc3ab;--warn:#f0907a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a17;--card:#162622;--fg:#e5f0ec;--mute:#94aba4;--line:#2a413b;--accent:#4cc3ab;--accent-fg:#06211c;--soft:#1e332d;--warm:#3a2f10;--warm-fg:#f0cf7a;--ok:#4cc3ab;--warn:#f0907a;color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1100px;margin:0 auto;padding-block:20px 48px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding-block:18px 48px}
 h1,h2,h3{font-family:var(--disp);line-height:1.15;text-wrap:balance;margin:0}
-header h1{font-size:clamp(1.6rem,4vw,2.3rem)}
-header p{color:var(--mute);margin:6px 0 14px;max-width:60ch}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#q{flex:1 1 240px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
-.chip{border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:99px;padding:6px 13px;font:inherit;font-size:.9rem;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;margin-top:22px}
-nav{display:flex;flex-direction:column;gap:3px;align-self:start;position:sticky;top:12px}
-nav .grp{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:12px 0 4px}
-nav button{text-align:left;border:0;background:none;color:var(--fg);font:inherit;padding:8px 10px;border-radius:8px;cursor:pointer}
-nav button[aria-current="true"]{background:var(--accent);color:var(--accent-fg)}
-nav button:hover:not([aria-current="true"]){background:var(--chip)}
-.hd h2{font-size:1.7rem}.hd .sub{color:var(--mute);margin:4px 0 8px}
-.tabs{display:flex;gap:8px;margin:14px 0}
-.intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
-details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
-summary{cursor:pointer;padding:12px 16px;font-family:var(--disp);font-weight:700;font-size:1.05rem}
-.sec{padding:2px 16px 14px}
-.sec ul{margin:0;padding-left:20px}.sec li{margin:4px 0}
-.sec label{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer}
-.sec .note{color:var(--mute);font-size:.93rem;margin:8px 0 0}
-.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}
-th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--chip)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.rc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
-.rc h3{font-size:1.05rem;margin-bottom:6px}
-.tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
-.tag{font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--mute)}
-.tag.iron{background:var(--accent);color:var(--accent-fg)}.tag.al{background:var(--gold);color:#1b1500}
-.rc p{margin:6px 0;font-size:.94rem}.rc b{font-weight:600}
-.rc .n{color:var(--warn)}
-.st{margin:4px 0 8px;padding-left:20px;font-size:.94rem}.st li{margin:4px 0}
-.count{color:var(--mute);margin:6px 0 12px}
-.note-end{margin-top:26px;color:var(--mute);font-size:.88rem;border-top:1px solid var(--line);padding-top:12px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static;flex-direction:row;flex-wrap:wrap}nav .grp{width:100%;margin:6px 0 0}}
-@media(prefers-reduced-motion:no-preference){.rc,details{transition:border-color .15s}.rc:hover{border-color:var(--accent)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(1.5rem,4vw,2.1rem)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #d49b00;outline-offset:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;cursor:pointer;font-size:.95rem}
+.seg button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.lbl{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.age{margin-top:16px}.age .seg button{padding:10px 16px;font-weight:600}
+.age small{display:block;font-weight:400;font-size:.78rem;opacity:.85}
+.meals{margin-top:14px}
+.meals .seg button{border-radius:10px}
+.rules{margin-top:14px;background:var(--warm);color:var(--warm-fg);border-radius:10px;padding:10px 14px}
+.rules summary{cursor:pointer;font-weight:600}.rules ul{margin:8px 0 2px;padding-left:20px}.rules li{margin:3px 0}
+.main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;margin-top:16px;align-items:start}
+.kit{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+.kit>summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size:1.05rem}
+.kit .hint{color:var(--mute);font-size:.88rem;margin:6px 0 10px}
+.kit input[type=search],#q{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.grp{margin:12px 0 0}.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips .chip{padding:5px 11px;font-size:.88rem}
+.sel{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.9rem}
+.linkb{border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:2px}
+.mode{margin-top:12px}.mode .seg button{border-radius:8px;font-size:.88rem;padding:6px 10px}
+.opts{margin-top:12px;display:grid;gap:8px}
+.res h2{font-size:1.25rem}
+.rh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 10px}
+.go{border:0;background:var(--accent);color:var(--accent-fg);border-radius:99px;padding:8px 16px;cursor:pointer;font-weight:600}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.plan button{text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.plan b{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.gh{margin:18px 0 8px;font-size:1rem;color:var(--mute);font-family:var(--disp)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
+.rc[open]{grid-column:1/-1}
+.rc summary{list-style:none;cursor:pointer;padding:12px 14px}.rc summary::-webkit-details-marker{display:none}
+.rc h3{font-size:1.02rem;margin-bottom:6px}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:.74rem;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.tag.iron{background:var(--accent);color:var(--accent-fg)}.tag.al{background:var(--warm);color:var(--warm-fg)}
+.uses{margin-top:7px;font-size:.84rem;color:var(--mute)}
+.uses .h{color:var(--ok);font-weight:600}.uses .m{color:var(--warn);font-weight:600}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:99px;margin-top:7px}
+.badge.ok{background:var(--accent);color:var(--accent-fg)}.badge.no{background:var(--warm);color:var(--warm-fg)}
+.body{padding:0 14px 14px;border-top:1px solid var(--line)}
+.body p{margin:8px 0}.body ol{margin:4px 0 8px;padding-left:22px}.body li{margin:4px 0}
+.body .n{color:var(--warn)}.body .src{color:var(--mute);font-size:.84rem}
+.empty{padding:26px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
+.gd details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.gd summary{cursor:pointer;padding:12px 16px;font-family:var(--disp);font-weight:700}
+.sec{padding:2px 16px 14px}.sec ul{margin:0;padding-left:20px}.sec li{margin:4px 0}
+.sec label{display:flex;gap:8px;margin:5px 0;cursor:pointer}.sec .note{color:var(--mute);font-size:.93rem}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.foot{margin-top:28px;color:var(--mute);font-size:.86rem;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:820px){.main{grid-template-columns:1fr}.kit{position:static;max-height:none}}
 </style>
 <div class="wrap">
-<header><h1>Little plates library</h1>
-<p>Nine feeding books for babies and toddlers, from first tastes at 6 months to school lunchboxes. Search every recipe and safety rule, or open a book.</p>
-<div class="bar"><input id="q" type="search" placeholder="Search recipes and guidance, e.g. ragi, egg, choking" aria-label="Search"><button class="chip" id="fi" aria-pressed="false">Iron-rich</button><button class="chip" id="fa" aria-pressed="false">Allergy foods</button></div></header>
-<div class="layout"><nav id="nav" aria-label="Books"></nav><main id="main"></main></div>
-<p class="note-end">General food information drawn from the source books, which cite WHO, IAP and ICMR-NIN guidance. Not medical advice: check with your paediatrician before starting new foods, and go to hospital for breathing difficulty, face or lip swelling, or repeated vomiting.</p>
+<div class="top"><h1>Little plates</h1><div class="seg" id="views"><button data-view="recipes" aria-pressed="true">Meal ideas</button><button data-view="guides" aria-pressed="false">Guides and safety</button></div></div>
+<div id="rv">
+<div class="age"><p class="lbl">Baby's age</p><div class="seg" id="ages"></div></div>
+<div class="meals"><p class="lbl">Meal</p><div class="seg" id="meals"></div></div>
+<details class="rules" id="rules"></details>
+<div class="main">
+<details class="kit" id="kit" open><summary>What is in your kitchen?</summary>
+<p class="hint">Tap what you have. Ghee, oil, water and mild spices are assumed.</p>
+<input type="search" id="ifind" placeholder="Find an ingredient, e.g. carrot" aria-label="Find an ingredient">
+<div class="sel" id="selbar"></div>
+<div class="mode"><p class="lbl">Show</p><div class="seg" id="mode"></div></div>
+<div id="igroups"></div>
+<div class="opts"><div><p class="lbl">Diet</p><div class="chips" id="diet"></div></div><div><p class="lbl">Leave out allergens</p><div class="chips" id="avoid"></div></div></div>
+</details>
+<section class="res"><input type="search" id="q" placeholder="Search recipes, e.g. ragi, idli, carrot" aria-label="Search recipes">
+<div class="rh"><h2 id="rt"></h2><button class="go" id="plan">Plan today's meals</button></div>
+<div id="planbox"></div><div id="results"></div></section>
+</div></div>
+<div id="gv" hidden></div>
+<p class="foot">General food information summarised from nine feeding books that cite WHO, IAP and ICMR-NIN guidance. Not medical advice. Check with your paediatrician before starting new foods. Go to hospital for breathing difficulty, face or lip swelling, or repeated vomiting. Emergency: 108.</p>
 </div>
 <script>
 var B=[];
@@ -592,37 +630,128 @@ ST.b9=[
 ['Sweet potato–coconut milk kheer','Steam and mash the sweet potato.','Mix with coconut milk, ground dates, cardamom and nutmeg.','Warm on low flame for 5 minutes; do not boil hard.','Serve lukewarm or chilled.']
 ];
 
-B.forEach(function(b){var a=(typeof ST!=='undefined'&&ST[b.id])||[];(b.recipes||[]).forEach(function(r,i){var s=a[i];if(s&&s[0]===r.name)r.steps=s.slice(1)})});
-var S={b:B[0].id,tab:'guide',q:'',iron:false,al:false};
-var $=function(i){return document.getElementById(i)};
+var BANDS=[{l:'6–8 months',s:'First tastes, mashes'},{l:'9–12 months',s:'Lumps, finger foods'},{l:'1–2 years',s:'Family food'},{l:'3–5 years',s:'Lunchbox, snacks'}];
+var MEALS=[['all','All meals'],['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner'],['snack','Snacks']];
+var ING=[
+['carrot','Carrot','Vegetables',/carrot/],['beetroot','Beetroot','Vegetables',/beetroot/],['potato','Potato','Vegetables',/\bpotato/],['sweetpotato','Sweet potato','Vegetables',/sweetpotato/],
+['pumpkin','Pumpkin','Vegetables',/pumpkin|parangikkai/],['gourd','Bottle gourd','Vegetables',/bottle gourd|suraikkai/],['beans','Beans','Vegetables',/\bbeans\b/],['peas','Green peas','Vegetables',/\bpeas\b/],
+['tomato','Tomato','Vegetables',/tomato/],['greens','Leafy greens (keerai, palak, moringa)','Vegetables',/keerai|palak|spinach|moringa|murungai|methi|greens/],['cucumber','Cucumber','Vegetables',/cucumber/],['cabbage','Cabbage','Vegetables',/cabbage/],['capsicum','Capsicum','Vegetables',/capsicum/],['vazhaipoo','Banana flower','Vegetables',/vazhaipoo/],
+['banana','Banana','Fruits',/banana/],['apple','Apple','Fruits',/\bapple/],['pear','Pear','Fruits',/\bpear/],['papaya','Papaya','Fruits',/papaya/],['mango','Mango','Fruits',/mango/],['pomegranate','Pomegranate','Fruits',/pomegranate/],['guava','Guava','Fruits',/guava/],['dates','Dates','Fruits',/\bdates?\b/],['avocado','Avocado','Fruits',/avocado/],['watermelon','Watermelon','Fruits',/watermelon/],
+['rice','Rice','Grains',/\brice\b/],['ragi','Ragi','Grains',/ragi|kezhvaragu/],['wheat','Wheat flour / chapati','Grains',/wheat|chapati/],['oats','Oats','Grains',/\boats\b/],['rava','Rava / semiya','Grains',/\brava\b|semiya|vermicelli|ricerava/],['aval','Aval (poha)','Grains',/\baval\b|poha/],['millet','Millets (thinai, samai, kambu)','Grains',/kambu|pearl millet|thinai|foxtail|samai|little millet|varagu|kuthiraivali|barnyard/],['batter','Idli / dosa batter, idiyappam','Grains',/batter|idli|idiyappam/],['riceflour','Rice flour','Grains',/riceflour/],
+['moong','Moong dal / green gram','Dals',/moong|green gram|pesarattu/],['toor','Toor dal','Dals',/toor|mixed dals/],['chana','Chana dal / chickpeas / roasted gram','Dals',/chana|chickpea|pottukadalai|roasted gram/],['urad','Urad dal','Dals',/urad/],['rajma','Rajma','Dals',/rajma/],
+['milk','Milk','Dairy and coconut',/\bmilk\b/],['curd','Curd / buttermilk','Dairy and coconut',/curd|yogurt/],['paneer','Paneer','Dairy and coconut',/paneer/],['coconut','Coconut','Dairy and coconut',/coconut(?!milk)/],['coconutmilk','Coconut milk','Dairy and coconut',/coconutmilk/],
+['egg','Egg','Non-veg',/\begg/],['chicken','Chicken','Non-veg',/chicken/],['fish','Fish','Non-veg',/fish|pomfret|salmon|vanjiram|paarai|\bseer\b|sardine/],['mutton','Mutton / keema','Non-veg',/mutton|\blamb\b/],['liver','Liver','Non-veg',/liver/],['prawn','Prawn','Non-veg',/prawn/],
+['peanut','Peanut','Nuts and seeds',/peanut|groundnut/],['nuts','Almond / cashew','Nuts and seeds',/almond|cashew|\bnuts?\b/],['sesame','Sesame','Nuts and seeds',/sesame|\bellu\b/]
+].map(function(a){return{id:a[0],l:a[1],g:a[2],re:a[3]}});
+var NONVEG=['egg','chicken','fish','mutton','liver','prawn'];
+var ALG=[['egg','Egg',['egg']],['milk','Milk',['milk','curd','paneer']],['wheat','Wheat',['wheat','rava']],['peanut','Peanut',['peanut']],['nuts','Tree nuts',['nuts']],['sesame','Sesame',['sesame']],['fish','Fish',['fish']],['prawn','Prawn',['prawn']]];
+function norm(t){return String(t).toLowerCase().replace(/sweet potato/g,'sweetpotato').replace(/coconut milk/g,'coconutmilk').replace(/breast milk/g,' ').replace(/buttermilk/g,' curd ').replace(/banana flower/g,'vazhaipoo').replace(/(gingelly|sesame|coconut) oil/g,'oil').replace(/rice flour/g,'riceflour').replace(/rice rava/g,'ricerava')}
+function parseAge(a){var m=/(\d+)/.exec(a||'6'),n=m?+m[1]:6,yr=/\by\b/.test(a||'');if(!yr)return n<9?0:1;return n<3?2:3}
+function mealsOf(n){var s={},nm=n.toLowerCase();
+var fruit=/^(banana mash|apple puree|pear puree|papaya mash|banana fingers|soft fruit plate|fruit salad|steamed apple|pear date|banana apple|chilled coconut|fruit cake|mango|avocado|sweet potato apple|steamed carrot)/.test(nm);
+var sweet=/laddu|halwa|cake|cupcake|popsicle|kheer|payasam|urundai|smash|milkshake|sakkarai|poorna/.test(nm);
+var snacky=/cutlet|vada|makhana|cracker|sundal|rice balls|fingers|tikka|roll|pinwheel|pancake|paniyaram|mini idli|egg idli|thokku|soup|pachadi|curd$|aval porridge/.test(nm);
+var bf=/idli|dosa|upma|pongal|porridge|koozh|kanji|adai|paniyaram|uttapam|puttu|idiyappam|aval|oats|thepla|paratha|pancake|kali\b|health-mix|chapati pieces|roll|kozhukattai|cake/.test(nm);
+var main=/rice|khichdi|kuzhambu|pulao|bisibelebath|kootu|poriyal|keema|meen|mash|curd|sambar|rasam|kurma|dal|chapati|paneer|egg|chicken|fish|liver|prawn|rajma|chickpea|puliyodharai|upma|pongal|semiya|idli|dosa|uttapam|idiyappam|soup|puree/.test(nm);
+if(fruit||sweet||snacky)s.snack=1;
+if(!fruit&&!sweet&&bf)s.breakfast=1;
+if(!fruit&&!sweet&&main&&!/porridge|koozh|pancake|kanji|aval porridge|health-mix/.test(nm)){s.lunch=1;s.dinner=1}
+if(/idli|dosa|upma|pongal|chapati|semiya|uttapam|khichdi|soup|kurma|idiyappam|kali\b|adai/.test(nm)&&!sweet){s.dinner=1}
+if(/koozh|porridge/.test(nm)&&!sweet)s.dinner=0;
+if(/puree|mash/.test(nm)&&!fruit&&!/idli/.test(nm)){s.lunch=1;s.dinner=1}
+if(!s.snack&&!s.breakfast&&!s.lunch&&!s.dinner){s.lunch=1;s.dinner=1}
+return Object.keys(s).filter(function(k){return s[k]})}
+var RC=[];
+B.forEach(function(b){var st=(typeof ST!=='undefined'&&ST[b.id])||[];(b.recipes||[]).forEach(function(r,i){
+var t=norm(r.ing+' '+r.name),ids=ING.filter(function(g){return g.re.test(t)}).map(function(g){return g.id});
+var al={};ALG.forEach(function(a){if(a[2].some(function(x){return ids.indexOf(x)>-1}))al[a[0]]=1});
+var as=String(r.al||'').toLowerCase();ALG.forEach(function(a){if(as.indexOf(a[0])>-1||(a[0]==='nuts'&&/nut|cashew|almond/.test(as)&&!/peanut/.test(as))||(a[0]==='milk'&&/milk/.test(as))||(a[0]==='wheat'&&/wheat/.test(as)))al[a[0]]=1});
+var s=st[i]&&st[i][0]===r.name?st[i].slice(1):null;
+RC.push({n:RC.length,name:r.name,book:b.title,band:parseAge(r.age),age:r.age,iron:r.iron,alt:r.al,time:r.time,ing:r.ing,steps:s,met:r.met,note:r.note,ids:ids,meals:mealsOf(r.name),al:al,veg:!ids.some(function(x){return NONVEG.indexOf(x)>-1})})})});
+
+function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var S={age:0,meal:'all',have:[],mode:'any',veg:false,avoid:[],q:'',ifind:'',easier:false,view:'recipes',gb:null};
+try{var sv=JSON.parse(localStorage.getItem('lp2')||'null');if(sv){['age','have','mode','veg','avoid','easier'].forEach(function(k){if(sv[k]!==undefined)S[k]=sv[k]})}}catch(e){}
+function save(){try{localStorage.setItem('lp2',JSON.stringify({age:S.age,have:S.have,mode:S.mode,veg:S.veg,avoid:S.avoid,easier:S.easier}))}catch(e){}}
 var CK={};try{CK=JSON.parse(localStorage.getItem('lp-ck')||'{}')}catch(e){}
 function saveCk(){try{localStorage.setItem('lp-ck',JSON.stringify(CK))}catch(e){}}
-function nav(){var g='',h='';B.forEach(function(b){if(b.group!==g){g=b.group;h+='<div class="grp">'+esc(g)+'</div>'}h+='<button data-id="'+b.id+'"'+(b.id===S.b&&!S.q?' aria-current="true"':'')+'>'+esc(b.title)+'</button>'});$('nav').innerHTML=h}
-function rec(r,bt){var t='';if(r.iron)t+='<span class="tag iron">Iron</span>';if(r.al)t+='<span class="tag al">Allergy: '+esc(r.al)+'</span>';if(r.age)t+='<span class="tag">'+esc(r.age)+'</span>';if(r.time)t+='<span class="tag">'+esc(r.time)+'</span>';if(bt)t+='<span class="tag">'+esc(bt)+'</span>';
-return '<article class="rc"><h3>'+esc(r.name)+'</h3><div class="tags">'+t+'</div><p><b>You need:</b> '+esc(r.ing)+'</p>'+(r.steps?'<p><b>Steps</b></p><ol class="st">'+r.steps.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ol>':'<p><b>Method:</b> '+esc(r.met)+'</p>')+(r.note?'<p class="n">'+esc(r.note)+'</p>':'')+'</article>'}
+var RULES=[
+['No salt, sugar, jaggery or honey. Honey is unsafe until 1 year.','One new food at a time, 3 days apart. Start in the morning.','Smooth mash or thin puree. Breast milk or formula stays the main milk.','No whole nuts, raw carrot or apple pieces. Seat baby upright.'],
+['Soft lumps and finger foods. Let baby self-feed.','Offer iron foods daily: ragi, greens, dal, egg, meat, liver.','Curd and milk in cooking are fine. No cow’s milk as a drink before 1 year.','No salt, sugar or honey. No whole nuts or grapes.'],
+['Family food with less salt and spice. No sugar or jaggery until 2 years.','Three meals and two snacks, with milk or curd.','Cut grapes lengthwise. No whole nuts.','Eat together. Do not force or use screens.'],
+['Balanced plate: grain, dal or protein, vegetable, curd.','Limit sugar, fried snacks and packaged food.','Whole nuts are choking risk until 5 years. Grind or powder them.','Let the child choose how much to eat.']];
+var MEAL_L={breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner',snack:'Snack'};
+function ingLabel(id){return ING.filter(function(g){return g.id===id})[0].l}
+function stage1(){var toks=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+return RC.filter(function(r){
+if(S.easier?r.band>S.age:r.band!==S.age)return false;
+if(S.veg&&!r.veg)return false;
+for(var i=0;i<S.avoid.length;i++)if(r.al[S.avoid[i]])return false;
+if(toks.length){var t=norm(r.name+' '+r.ing+' '+r.met).replace(/sweetpotato/g,'sweet potato')+' '+r.ids.map(ingLabel).join(' ').toLowerCase();
+return toks.every(function(k){return t.indexOf(k)>-1})}
+return true})}
+function stage2(list){if(!S.have.length)return list.map(function(r){return{r:r,miss:[],hit:[]}});
+var out=[];list.forEach(function(r){var hit=r.ids.filter(function(x){return S.have.indexOf(x)>-1}),miss=r.ids.filter(function(x){return S.have.indexOf(x)<0});
+var ok=S.mode==='any'?hit.length>0:S.mode==='one'?(miss.length<=1&&hit.length>0):miss.length===0&&hit.length>0;
+if(ok)out.push({r:r,miss:miss,hit:hit})});
+out.sort(function(a,b){return a.miss.length-b.miss.length||b.hit.length-a.hit.length||a.r.n-b.r.n});return out}
+function cur(){var s2=stage2(stage1());return s2}
+function byMeal(list,m){return m==='all'?list:list.filter(function(x){return x.r.meals.indexOf(m)>-1})}
+function card(x,open){var r=x.r,t='';
+if(r.iron)t+='<span class="tag iron">Iron-rich</span>';if(r.alt)t+='<span class="tag al">Allergy: '+esc(r.alt)+'</span>';
+if(r.age)t+='<span class="tag">'+esc(r.age)+'</span>';if(r.time)t+='<span class="tag">'+esc(r.time)+'</span>';
+r.meals.forEach(function(m){t+='<span class="tag">'+MEAL_L[m]+'</span>'});
+var u='';if(S.have.length){u='<div class="uses">';if(x.hit.length)u+='<span class="h">You have: '+x.hit.map(ingLabel).join(', ')+'</span>';if(x.miss.length)u+=(x.hit.length?' · ':'')+'<span class="m">Need: '+x.miss.map(ingLabel).join(', ')+'</span>';u+='</div>'}
+return '<details class="rc"'+(open?' open':'')+'><summary><h3>'+esc(r.name)+'</h3><div class="tags">'+t+'</div>'+u+'</summary><div class="body"><p><b>You need:</b> '+esc(r.ing)+'</p>'+(r.steps?'<p><b>Steps</b></p><ol>'+r.steps.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol>':'<p><b>Method:</b> '+esc(r.met)+'</p>')+(r.note?'<p class="n">'+esc(r.note)+'</p>':'')+'<p class="src">From: '+esc(r.book)+'</p></div></details>'}
+function renderTop(){
+$('ages').innerHTML=BANDS.map(function(b,i){return'<button data-age="'+i+'" aria-pressed="'+(S.age===i)+'">'+b.l+'<small>'+b.s+'</small></button>'}).join('');
+var s2=cur();
+$('meals').innerHTML=MEALS.map(function(m){return'<button data-meal="'+m[0]+'" aria-pressed="'+(S.meal===m[0])+'">'+m[1]+' ('+byMeal(s2,m[0]).length+')</button>'}).join('');
+$('rules').innerHTML='<summary>Key rules for '+BANDS[S.age].l+'</summary><ul>'+RULES[S.age].map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+$('mode').innerHTML=[['any','Any of these'],['one','Missing 1'],['all','Have all']].map(function(m){return'<button data-mode="'+m[0]+'" aria-pressed="'+(S.mode===m[0])+'">'+m[1]+'</button>'}).join('');
+$('selbar').innerHTML=S.have.length?'<span>'+S.have.length+' selected:</span>'+S.have.map(function(id){return'<button class="chip" data-have="'+id+'" aria-pressed="true">'+esc(ingLabel(id))+' ×</button>'}).join('')+'<button class="linkb" data-clear="1">Clear all</button>':'<span style="color:var(--mute)">Nothing selected. All recipes shown.</span>';
+var f=S.ifind.toLowerCase().trim(),gs={};ING.forEach(function(g){if(f&&g.l.toLowerCase().indexOf(f)<0)return;(gs[g.g]=gs[g.g]||[]).push(g)});
+var h='';Object.keys(gs).forEach(function(k){h+='<div class="grp"><p class="lbl">'+esc(k)+'</p><div class="chips">'+gs[k].map(function(g){return'<button class="chip" data-have="'+g.id+'" aria-pressed="'+(S.have.indexOf(g.id)>-1)+'">'+esc(g.l)+'</button>'}).join('')+'</div></div>'});
+$('igroups').innerHTML=h||'<p class="hint">No ingredient matches.</p>';
+$('diet').innerHTML='<button class="chip" data-veg="1" aria-pressed="'+S.veg+'">Vegetarian (no egg, fish, meat)</button><button class="chip" data-easier="1" aria-pressed="'+S.easier+'">Include easier recipes from younger ages</button>';
+$('avoid').innerHTML=ALG.map(function(a){return'<button class="chip" data-avoid="'+a[0]+'" aria-pressed="'+(S.avoid.indexOf(a[0])>-1)+'">No '+a[1].toLowerCase()+'</button>'}).join('')}
+function renderRes(){var s2=cur(),list=byMeal(s2,S.meal),h='';
+$('rt').textContent=(S.meal==='all'?'All meal ideas':MEAL_L[S.meal]+' ideas')+' for '+BANDS[S.age].l+' · '+list.length;
+if(!list.length){h='<div class="empty">No recipes match. '+(S.have.length?'Try "Any of these" or "Missing 1", remove an ingredient, ':'Try ')+'or clear the allergen and diet filters.</div>'}
+else if(S.have.length){var g={0:[],1:[],2:[]};list.forEach(function(x){g[Math.min(x.miss.length,2)].push(x)});
+[['Ready to cook with what you have',0],['Missing 1 ingredient',1],['Missing 2 or more',2]].forEach(function(p){if(g[p[1]].length)h+='<h3 class="gh">'+p[0]+' ('+g[p[1]].length+')</h3><div class="grid">'+g[p[1]].map(function(x){return card(x)}).join('')+'</div>'});}
+else h='<div class="grid">'+list.map(function(x){return card(x)}).join('')+'</div>';
+$('results').innerHTML=h}
+function renderPlan(p){var h='<div class="plan">'+['breakfast','lunch','snack','dinner'].map(function(m){var x=p[m];return x?'<button data-pick="'+x.r.n+'"><b>'+MEAL_L[m]+'</b>'+esc(x.r.name)+'</button>':'<button disabled><b>'+MEAL_L[m]+'</b>No match</button>'}).join('')+'</div>';$('planbox').innerHTML=h}
 function secHtml(s,bid,si){var h='<details'+(si===0?' open':'')+'><summary>'+esc(s.h)+'</summary><div class="sec">';
-if(s.table){h+='<div class="tbl"><table><tr>'+s.table[0].map(function(c){return'<th>'+esc(c)+'</th>'}).join('')+'</tr>'+s.table.slice(1).map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'}
-if(s.items){if(s.check){s.items.forEach(function(x,i){var k=bid+'.'+si+'.'+i;h+='<label><input type="checkbox" data-k="'+k+'"'+(CK[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'})}else h+='<ul>'+s.items.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+if(s.table)h+='<div class="tbl"><table><tr>'+s.table[0].map(function(c){return'<th>'+esc(c)+'</th>'}).join('')+'</tr>'+s.table.slice(1).map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+if(s.items){if(s.check)s.items.forEach(function(x,i){var k=bid+'.'+si+'.'+i;h+='<label><input type="checkbox" data-k="'+k+'"'+(CK[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'});else h+='<ul>'+s.items.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
 if(s.note)h+='<p class="note">'+esc(s.note)+'</p>';return h+'</div></details>'}
-function fr(r){return(!S.iron||r.iron)&&(!S.al||r.al)}
-function match(r,q){return(r.name+' '+r.ing+' '+r.met+' '+(r.note||'')).toLowerCase().indexOf(q)>-1}
-function render(){nav();var m=$('main'),q=S.q.trim().toLowerCase(),h='';
-if(q){var n=0;B.forEach(function(b){(b.recipes||[]).forEach(function(r){if(fr(r)&&match(r,q)){n++;h+=rec(r,b.title)}})});
-var gh='';B.forEach(function(b){b.sections.forEach(function(s){var txt=(s.h+' '+(s.items||[]).join(' ')+' '+(s.note||'')+' '+(s.table||[]).join(' ')).toLowerCase();if(txt.indexOf(q)>-1)gh+='<details><summary>'+esc(b.title)+' / '+esc(s.h)+'</summary><div class="sec">'+(s.items?'<ul>'+s.items.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+(s.table?'<div class="tbl"><table>'+s.table.map(function(r,i){return'<tr>'+r.map(function(c){return(i?'<td>':'<th>')+esc(c)+(i?'</td>':'</th>')}).join('')+'</tr>'}).join('')+'</table></div>':'')+(s.note?'<p class="note">'+esc(s.note)+'</p>':'')+'</div></details>'})});
-m.innerHTML='<p class="count">'+n+' recipe'+(n===1?'':'s')+' found</p><div class="grid">'+h+'</div>'+(gh?'<h3 style="margin:22px 0 10px">Guidance matches</h3>'+gh:'');return}
-var b=B.filter(function(x){return x.id===S.b})[0],rs=(b.recipes||[]).filter(fr);
-h='<div class="hd"><h2>'+esc(b.title)+'</h2><div class="sub">'+esc(b.sub)+'</div></div><div class="tabs"><button class="chip" data-tab="guide" aria-pressed="'+(S.tab==='guide')+'">Guide</button>'+(b.recipes&&b.recipes.length?'<button class="chip" data-tab="rec" aria-pressed="'+(S.tab==='rec')+'">Recipes ('+b.recipes.length+')</button>':'')+'</div>';
-if(S.tab==='rec'&&b.recipes&&b.recipes.length)h+='<p class="count">'+rs.length+' of '+b.recipes.length+' shown</p><div class="grid">'+rs.map(function(r){return rec(r)}).join('')+'</div>';
-else h+='<div class="intro">'+esc(b.intro)+'</div>'+b.sections.map(function(s,i){return secHtml(s,b.id,i)}).join('');
-m.innerHTML=h}
-$('nav').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;S.b=t.dataset.id;S.tab='guide';S.q='';$('q').value='';render();window.scrollTo(0,0)});
-$('main').addEventListener('click',function(e){var t=e.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;render()}});
-$('main').addEventListener('change',function(e){var k=e.target.dataset&&e.target.dataset.k;if(k){CK[k]=e.target.checked;saveCk()}});
-$('q').addEventListener('input',function(e){S.q=e.target.value;render()});
-$('fi').addEventListener('click',function(e){S.iron=!S.iron;e.target.setAttribute('aria-pressed',S.iron);if(!S.q)S.tab='rec';render()});
-$('fa').addEventListener('click',function(e){S.al=!S.al;e.target.setAttribute('aria-pressed',S.al);if(!S.q)S.tab='rec';render()});
-render();
+function renderGuides(){if(!S.gb)S.gb=['b1','b2','b3','b3'][S.age];
+var h='<div class="seg" style="margin:14px 0">'+B.map(function(b){return'<button data-gb="'+b.id+'" aria-pressed="'+(S.gb===b.id)+'">'+esc(b.title)+'</button>'}).join('')+'</div>';
+var b=B.filter(function(x){return x.id===S.gb})[0];h+='<div class="intro"><h2 style="font-size:1.2rem">'+esc(b.title)+'</h2><p>'+esc(b.sub||'')+'</p><p>'+esc(b.intro||'')+'</p></div><div class="gd">'+b.sections.map(function(s,i){return secHtml(s,b.id,i)}).join('')+'</div>';$('gv').innerHTML=h}
+function setView(v){S.view=v;$('rv').hidden=v!=='recipes';$('gv').hidden=v!=='guides';[].forEach.call(document.querySelectorAll('[data-view]'),function(b){b.setAttribute('aria-pressed',b.dataset.view===v)});if(v==='guides')renderGuides()}
+function all(){renderTop();renderRes();save()}
+document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var d=t.dataset;
+if(d.view){setView(d.view);return}
+if(d.gb){S.gb=d.gb;renderGuides();return}
+if(d.age!==undefined){S.age=+d.age;$('planbox').innerHTML='';all();return}
+if(d.meal){S.meal=d.meal;renderTop();renderRes();return}
+if(d.mode){S.mode=d.mode;all();return}
+if(d.have){var i=S.have.indexOf(d.have);if(i>-1)S.have.splice(i,1);else S.have.push(d.have);all();return}
+if(d.clear){S.have=[];all();return}
+if(d.veg){S.veg=!S.veg;all();return}
+if(d.easier){S.easier=!S.easier;all();return}
+if(d.avoid){var j=S.avoid.indexOf(d.avoid);if(j>-1)S.avoid.splice(j,1);else S.avoid.push(d.avoid);all();return}
+if(d.pick){S.meal='all';S.q='';$('q').value='';renderTop();renderRes();var n=+d.pick;setTimeout(function(){var c=$('results').querySelectorAll('details.rc'),hit=null;[].forEach.call(c,function(el){if(el.querySelector('h3').textContent===RC[n].name)hit=el});if(hit){hit.open=true;hit.scrollIntoView({behavior:'smooth',block:'start'})}},0);return}});
+$('plan').addEventListener('click',function(){var s2=cur(),p={};['breakfast','lunch','snack','dinner'].forEach(function(m){var l=byMeal(s2,m);if(S.have.length){var top=l.filter(function(x){return x.miss.length===l[0].miss.length});l=top.length?top:l}p[m]=l.length?l[Math.floor(Math.random()*l.length)]:null});renderPlan(p)});
+$('q').addEventListener('input',function(e){S.q=e.target.value;renderTop();renderRes()});
+$('ifind').addEventListener('input',function(e){S.ifind=e.target.value;var f=e.target.value;renderTop();$('ifind').focus()});
+document.addEventListener('change',function(e){var k=e.target.dataset&&e.target.dataset.k;if(k){CK[k]=e.target.checked;saveCk()}});
+all();
+
 </script>
+</body></html>
 
 </body></html>
